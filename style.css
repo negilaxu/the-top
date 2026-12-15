@@ -28,6 +28,8 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 0;
 
     span {
         margin: 0 10px 0 0;
@@ -39,5 +41,23 @@ header {
         &.metascore {
             color: var(--metascore);
         }
+    }
+}
+
+text {
+    dominant-baseline: middle;
+
+    &.title {
+        font-weight: 700;
+    }
+}
+
+circle {
+    &.imdb {
+        fill: var(--imdb);
+    }
+
+    &.metascore {
+        fill: var(--metascore);
     }
 }
