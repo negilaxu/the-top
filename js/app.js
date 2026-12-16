@@ -5,7 +5,7 @@ data = data.map((d, i) => {
   return d;
 });
 
-svg.attr("height", 40 * data.length).attr("width", 960);
+svg.attr("height", 40 * data.length).attr("width", "100%");
 
 const scoreScale = d3.scaleLinear().domain([0, 100]).range([420, 900]);
 
@@ -22,7 +22,7 @@ const area = d3.area()
   .y1((d, i) => {
     return 40 * i + 20;
   })
-  // .curve(d3.curveCardinal.tension(0.25))
+  .curve(d3.curveCardinal.tension(0.25))
 
 const areaPath = svg
   .append("path")
@@ -204,10 +204,9 @@ selectTag.addEventListener("change", function () {
 
   areaPath
     .datum(data, (d, i) => {
-      return d.title
+      return d.title;
     })
     .transition()
     .duration(1000)
-    .attr("d", area)
-
+    .attr("d", area);
 });
