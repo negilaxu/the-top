@@ -68,6 +68,16 @@ text {
   &.title {
       font-weight: 700;
   }
+
+  &.imdb {
+    fill: var(--imdb);
+    font-size: 12px;
+  }
+
+  &.metascore {
+    fill: var(--metascore);
+    font-size: 12px;
+  }
 }
 
 circle {
