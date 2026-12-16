@@ -105,18 +105,19 @@ cursor: pointer;
 }
 
 path {
-fill: none;
-&.area {
-  fill: var(--highlight);
-}
+  fill: none;
 
-&.imdb {
-  stroke: var(--imdb);
-  stroke-width: 3px;
-}
+  &.area {
+    fill: var(--highlight);
+  }
 
-&.metascore {
-  stroke: var(--metascore);
-  stroke-width: 3px;
-}
+  &.imdb {
+    stroke: var(--imdb);
+    stroke-width: 3px;
+  }
+
+  &.metascore {
+    stroke: var(--metascore);
+    stroke-width: 3px;
+  }
 }
