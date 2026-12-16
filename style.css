@@ -96,6 +96,9 @@ cursor: pointer;
 
 path {
 fill: none;
+&.area {
+  fill: var(--highlight);
+}
 
 &.imdb {
   stroke: var(--imdb);

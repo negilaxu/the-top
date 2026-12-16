@@ -4,6 +4,26 @@ svg.attr("height", 40 * data.length).attr("width", 960);
 
 const scoreScale = d3.scaleLinear().domain([0, 100]).range([420, 900]);
 
+const area = d3.area()
+  .x0((d, i) => {
+    return scoreScale(d.imdb);
+  })
+  .x1((d, i) => {
+    return scoreScale(d.metascore);
+  })
+  .y0((d, i) => {
+    return 40 * i + 20;
+  })
+  .y1((d, i) => {
+    return 40 * i + 20;
+  })
+  // .curve(d3.curveCardinal.tension(0.25))
+
+const areaPath = svg
+  .append("path")
+  .datum(data)
+  .attr("d", area)
+  .attr("class", "area");
 
 const imdbLine = d3
   .line()
@@ -12,7 +32,8 @@ const imdbLine = d3
   })
   .y((d, i) => {
     return 40 * i + 20;
-  });
+  })
+  .curve(d3.curveCardinal.tension(0.25));
 
 const imdbPath = svg
   .append("path")
@@ -27,7 +48,8 @@ const metascoreLine = d3
   })
   .y((d, i) => {
     return 40 * i + 20;
-  });
+  })
+  .curve(d3.curveCardinal.tension(0.25));
 
 const metascorePath = svg
   .append("path")
@@ -128,5 +150,13 @@ selectTag.addEventListener("change", function () {
     .transition()
     .duration(1000)
     .attr("d", metascoreLine);
+
+  areaPath
+    .datum(data, (d, i) => {
+      return d.title
+    })
+    .transition()
+    .duration(1000)
+    .attr("d", area)
 
 });
