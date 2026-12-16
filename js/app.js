@@ -1,5 +1,10 @@
 const svg = d3.select("svg");
 
+data = data.map((d, i) => {
+  d.difference = d.imdb - d.metascore;
+  return d;
+});
+
 svg.attr("height", 40 * data.length).attr("width", 960);
 
 const scoreScale = d3.scaleLinear().domain([0, 100]).range([420, 900]);
@@ -111,6 +116,50 @@ groups
   .attr("r", 8)
   .attr("class", "metascore");
 
+groups
+  .append("text")
+  .attr("x", (d, i) => {
+    if (d.difference > 0) {
+      return scoreScale(d.imdb) + 15;
+    } else {
+      return scoreScale(d.imdb) - 15;
+    }
+  })
+  .attr("y", 20)
+  .text((d, i) => {
+    return d.imdb;
+  })
+  .attr("class", "imdb")
+  .style("text-anchor", (d, i) => {
+    if (d.difference > 0) {
+      return "start";
+    } else {
+      return "end";
+    }
+  });
+
+groups
+  .append("text")
+  .attr("x", (d, i) => {
+    if (d.difference > 0) {
+      return scoreScale(d.metascore) - 15;
+    } else {
+      return scoreScale(d.metascore) + 15;
+    }
+  })
+  .attr("y", 20)
+  .text((d, i) => {
+    return d.metascore;
+  })
+  .attr("class", "metascore")
+  .style("text-anchor", (d, i) => {
+    if (d.difference > 0) {
+      return "end";
+    } else {
+      return "start";
+    }
+  });
+
 const selectTag = document.querySelector("select");
 selectTag.addEventListener("change", function () {
   data.sort((a, b) => {
@@ -120,6 +169,8 @@ selectTag.addEventListener("change", function () {
       return d3.ascending(a.year, b.year);
     } else if (this.value == "title") {
       return d3.ascending(a.title, b.title);
+    } else if (this.value == "difference") {
+      return d3.descending(a.difference, b.difference);
     } else {
       return d3.descending(a.metascore, b.metascore);
     }
