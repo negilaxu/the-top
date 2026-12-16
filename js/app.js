@@ -15,9 +15,17 @@ const groups = svg
   });
 
 groups
+  .append("rect")
+  .attr("x", 0)
+  .attr("y", 0)
+  .attr("width", 960)
+  .attr("height", 40)
+  .attr("class", "background");
+
+groups
   .append("text")
   .attr("x", 90)
-  .attr("y", 30)
+  .attr("y", 20)
   .attr("class", "title")
   .text((d, i) => {
     return d.title;
@@ -26,7 +34,7 @@ groups
 groups
   .append("text")
   .attr("x", 24)
-  .attr("y", 30)
+  .attr("y", 20)
   .attr("class", "year")
   .text((d, i) => {
     return d.year;
