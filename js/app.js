@@ -41,8 +41,36 @@ groups
   .attr("r", 8)
   .attr("class", "imdb");
 
-groups.append("circle").attr("cx", (d, i) => {
-  return scoreScale(d.metascore)
-}).attr('cy', 20)
-.attr('r', 8)
-.attr('class', 'metascore')
+groups
+  .append("circle")
+  .attr("cx", (d, i) => {
+    return scoreScale(d.metascore);
+  })
+  .attr("cy", 20)
+  .attr("r", 8)
+  .attr("class", "metascore");
+
+const selectTag = document.querySelector("select");
+selectTag.addEventListener("change", function () {
+  data.sort((a, b) => {
+    if (this.value == "imdb") {
+      return d3.descending(a.imdb, b.imdb);
+    } else if (this.value == "year") {
+      return d3.ascending(a.year, b.year);
+    } else if (this.value == "title") {
+      return d3.ascending(a.title, b.title);
+    } else {
+      return d3.descending(a.metascore, b.metascore);
+    }
+  });
+
+  groups
+    .data(data, (d, i) => {
+      return d.title;
+    })
+    .transition()
+    .duration(1000)
+    .attr("transform", (d, i) => {
+      return `translate(0, ${i * 40})`;
+    });
+});
