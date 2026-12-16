@@ -3,7 +3,7 @@
     --text-color: #111118;
     --imdb: #9d1740;
     --metascore: #0e7490;
-    --highlight: rgba(0, 0, 0, 0.5);
+    --highlight: rgba(0, 0, 0, 0.05);
 }
 
 * {
@@ -78,4 +78,17 @@ circle {
     &.metascore {
         fill: var(--metascore);
     }
+}
+
+rect.background {
+    fill: var(--highlight);
+    opacity: 0;
+}
+
+g.movie {
+  cursor: pointer;
+
+  &:hover rect.background {
+    opacity: 1;
+  }
 }
