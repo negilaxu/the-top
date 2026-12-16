@@ -1,9 +1,9 @@
 :root {
-    --background: #ffffd0;
+    --background: linear-gradient(135deg, #fff8f0 0%, #fff1f2 75%, #eef8f7 100%);
     --text-color: #111118;
-    --imdb: #e4160d;
-    --metascore: #177a7d;
-    --highlight: rgba(0, 0, 0, 0.5)
+    --imdb: #9d1740;
+    --metascore: #0e7490;
+    --highlight: rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -20,6 +20,7 @@ body {
     color: var(--text-color);
     margin: 40px auto;
     width: 960px;
+    min-height: 100vh;
 }
 
 header {
@@ -30,6 +31,23 @@ header {
     align-items: center;
     position: sticky;
     top: 0;
+
+    select {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-color);
+    background-color: rgba(255, 255, 255, 0.4);
+    padding: 4px 8px;
+    border: 1px solid var(--text-color);
+    border-radius: 60px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+
+        &:hover {
+            border-color: #9ca3af;
+        }
+}
 
     span {
         margin: 0 10px 0 0;
