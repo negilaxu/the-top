@@ -22,7 +22,7 @@
       <form>
         <span class="imdb">IMDb</span>
         <span class="metascore">Metascore</span>
-        <select>
+        <select aria-label="Sort movies">
           <option value="imdb">IMDb Score</option>
           <option value="metascore">Metascore</option>
           <option value="year">Year</option>
@@ -32,7 +32,9 @@
       </form>
     </header>
 
-    <svg></svg>
+    <main class="chart-container" aria-label="Movie score comparison">
+      <svg role="img" aria-label="IMDb and Metascore ratings by movie"></svg>
+    </main>
 
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <script src="./js/data.js"></script>
